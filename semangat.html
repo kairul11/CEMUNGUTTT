@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semangat Hari Ini!</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #a1ffce, #faffd1);
+  font-family: 'Comic Sans MS', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.kartu {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 400px;
+  animation: masuk 1s ease;
+}
+
+@keyframes masuk {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  font-size: 32px;
+  animation: goyang 0.6s infinite alternate;
+}
+
+@keyframes goyang {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+p {
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 20px;
+  background: #00c853;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#pesan {
+  margin-top: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="kartu">
+  <h1>🌞 SEMANGAT HARI INI 🌞</h1>
+  <p>Apapun yang terjadi...</p>
+  <button onclick="semangatin()">KLIK BIAR SEMANGAT</button>
+  <div id="pesan"></div>
+</div>
+
+<script>
+const kata = [
+  "🔥 Kamu lebih kuat dari rasa males",
+  "🐢 Pelan tapi jalan itu tetap hebat",
+  "🍜 Abis ini makan enak, yakin",
+  "💪 Capek boleh, nyerah jangan",
+  "😆 Hari ini kamu keren walau belum mandi",
+  "🌈 Sedikit usaha = langkah besar",
+  "🫶 Jangan lupa, kamu nggak sendirian"
+];
+
+function semangatin() {
+  const random = kata[Math.floor(Math.random() * kata.length)];
+  document.getElementById("pesan").innerHTML = `
+    <p>${random}</p>
+    <p>✨✨✨</p>
+  `;
+}
+</script>
+
+</body>
+</html>
